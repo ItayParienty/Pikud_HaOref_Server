@@ -1,0 +1,283 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="Pikud_HaOref.Site1" %>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>פיקוד העורף</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy:       #0b1f3a;
+            --navy-mid:   #162e50;
+            --navy-light: #1e3f6e;
+            --orange:     #e85d04;
+            --orange-hot: #f97316;
+            --gold:       #f59e0b;
+            --white:      #ffffff;
+            --off-white:  #f8f9fc;
+            --text-dark:  #0d1b2a;
+            --text-mid:   #3b5068;
+            --text-light: #6b849a;
+            --border:     #d0dae6;
+            --shadow-sm:  0 2px 8px rgba(11,31,58,.10);
+            --shadow-md:  0 6px 24px rgba(11,31,58,.16);
+            --radius:     6px;
+        }
+
+        html, body {
+            height: 100vh;
+            overflow: hidden; 
+            background: var(--off-white);
+            font-family: 'Heebo', sans-serif;
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        #form1 {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* ── ALERT TICKER (COMPACT) ── */
+        .alert-ticker {
+            background: var(--orange);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ticker-inner {
+            display: inline-block;
+            animation: ticker-scroll 25s linear infinite;
+        }
+        @keyframes ticker-scroll {
+            from { transform: translateX(100vw); }
+            to   { transform: translateX(-100%); }
+        }
+        .ticker-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: var(--white);
+            border-radius: 50%;
+            margin: 0 10px;
+            vertical-align: middle;
+            opacity: .85;
+        }
+
+        /* ── HEADER (COMPACT) ── */
+        .site-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--orange) 40%, var(--gold) 100%);
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .header-emblem {
+            width: 36px; height: 36px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .header-emblem svg {
+            width: 20px; height: 20px;
+            fill: var(--white);
+        }
+        .header-title-main {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1;
+        }
+        .header-title-sub {
+            font-size: 11px;
+            color: rgba(255,255,255,.65);
+        }
+        
+        .header-emergency-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232,93,4,.18);
+            border: 1px solid rgba(232,93,4,.3);
+            border-radius: var(--radius);
+            padding: 6px 12px;
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ── NAV BAR (COMPACT) ── */
+        .site-nav {
+            background: var(--navy-mid);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            flex-shrink: 0;
+        }
+        .nav-link {
+            color: rgba(255,255,255,.75);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-link:hover {
+            color: var(--white);
+            border-bottom-color: var(--orange);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .page-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 12px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0; 
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .breadcrumb a { color: var(--text-mid); text-decoration: none; }
+        .breadcrumb-sep { opacity: .4; }
+
+        .content-card {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 20px 24px;
+            flex: 1;
+            overflow-y: auto; 
+            min-height: 0; 
+        }
+
+        /* ── FOOTER (COMPACT) ── */
+        .site-footer {
+            background: var(--navy);
+            color: rgba(255,255,255,.5);
+            padding: 10px 24px;
+            flex-shrink: 0;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .footer-brand {
+            font-weight: 700;
+            color: rgba(255,255,255,.8);
+        }
+        .footer-emergency-number {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--orange-hot);
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="alert-ticker" aria-hidden="true">
+            <span class="ticker-inner">
+                <span class="ticker-dot"></span>מצב רגיעה יחסית | הנחיות ההתגוננות מתעדכנות באופן שוטף<span class="ticker-dot"></span>מספר חירום: 104<span class="ticker-dot"></span>
+            </span>
+        </div>
+
+        <header class="site-header">
+            <a href="Default.aspx" class="header-brand">
+                <div class="header-emblem">
+                    <svg viewBox="0 0 32 32"><path d="M16 2L2 26h28L16 2zm0 5.2L25.4 23H6.6L16 7.2z"/><polygon points="16,14 10,24 22,24" fill="rgba(255,255,255,.35)"/></svg>
+                </div>
+                <div>
+                    <div class="header-title-main">פיקוד העורף</div>
+                    <div class="header-title-sub">Home Front Command</div>
+                </div>
+            </a>
+            <div class="header-emergency-badge">קו חירום <strong>104</strong></div>
+        </header>
+
+        <nav class="site-nav">
+            <a href="Default.aspx" class="nav-link">דף הבית</a>
+            <a href="Alerts.aspx" class="nav-link">לוח התרעות (Threat)</a>
+            <a href="Event.aspx" class="nav-link">אירועים (Event)</a>
+            <a href="Team.aspx" class="nav-link">צוותים (TEAM)</a>
+            <a href="Resources.aspx" class="nav-link">משאבים (RESOURCES)</a>
+            <a href="Response.aspx" class="nav-link">כוחות הצלה (Response)</a>
+        </nav>
+
+        <main class="page-wrapper">
+            <div class="breadcrumb">
+                <a href="Default.aspx">ראשי</a><span class="breadcrumb-sep">›</span><span>עמוד נוכחי</span>
+            </div>
+            <div class="content-card">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div>
+                    <span class="footer-brand">פיקוד העורף</span> · איתאי פריאנתי
+                </div>
+                <div>קו חירום לאומי: <span class="footer-emergency-number">104</span></div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>
