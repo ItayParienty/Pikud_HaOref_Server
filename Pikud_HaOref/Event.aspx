@@ -36,7 +36,7 @@
 
     <div class="section-title">➕ פתיחת אירוע חירום חדש</div>
     <div class="dv-box">
-        <asp:DetailsView ID="DetailsViewEvent" runat="server" DataSourceID="AccessDataSourceEvent" AutoGenerateRows="False" DataKeyNames="Event_ID" DefaultMode="Insert" CssClass="dv-style">
+        <asp:DetailsView ID="DetailsViewEvent" runat="server" DataSourceID="AccessDataSourceEvent" AutoGenerateRows="False" DataKeyNames="Event_ID" DefaultMode="Insert" CssClass="dv-style" OnItemInserted="DetailsViewEvent_ItemInserted">
             <Fields>
                 <asp:BoundField DataField="Event_Name" HeaderText="שם האירוע:" />
                 <asp:BoundField DataField="Start_Date" HeaderText="תאריך התחלה:" />

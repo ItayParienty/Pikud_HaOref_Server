@@ -38,7 +38,7 @@
 
     <div class="section-title">➕ הוספת דיווח פעילות כוחות חדש</div>
     <div class="dv-box">
-        <asp:DetailsView ID="DetailsViewResponse" runat="server" DataSourceID="AccessDataSourceResponse" AutoGenerateRows="False" DataKeyNames="Response_ID" DefaultMode="Insert" CssClass="dv-style">
+        <asp:DetailsView ID="DetailsViewResponse" runat="server" DataSourceID="AccessDataSourceResponse" AutoGenerateRows="False" DataKeyNames="Response_ID" DefaultMode="Insert" CssClass="dv-style" OnItemInserted="DetailsViewResponse_ItemInserted">
             <Fields>
                 <asp:BoundField DataField="Threat_ID" HeaderText="מזהה איום (Threat_ID):" />
                 <asp:BoundField DataField="Action_Type" HeaderText="סוג פעולה (Action_Type):" />

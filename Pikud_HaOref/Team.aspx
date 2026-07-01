@@ -46,7 +46,7 @@
 
     <div class="section-title">➕ הקמת צוות חירום חדש</div>
     <div class="dv-box">
-        <asp:DetailsView ID="DetailsViewTeam" runat="server" DataSourceID="AccessDataSourceTeam" AutoGenerateRows="False" DataKeyNames="Team_ID" DefaultMode="Insert" CssClass="dv-style">
+        <asp:DetailsView ID="DetailsViewTeam" runat="server" DataSourceID="AccessDataSourceTeam" AutoGenerateRows="False" DataKeyNames="Team_ID" DefaultMode="Insert" CssClass="dv-style" OnItemInserted="DetailsViewTeam_ItemInserted">
             <Fields>
                 <asp:BoundField DataField="Department" HeaderText="שם המחלקה/הכוח:" />
                 <asp:CheckBoxField DataField="Availability" HeaderText="הצוות זמין מיידית?" />

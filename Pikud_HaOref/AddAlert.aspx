@@ -29,7 +29,7 @@
             </InsertParameters>
         </asp:AccessDataSource>
 
-        <asp:DetailsView ID="DetailsViewThreat" runat="server" DataSourceID="AccessDataSourceThreat" AutoGenerateRows="False" DataKeyNames="Threat_ID" DefaultMode="Insert" CssClass="dv-table">
+        <asp:DetailsView ID="DetailsViewThreat" runat="server" DataSourceID="AccessDataSourceThreat" AutoGenerateRows="False" DataKeyNames="Threat_ID" DefaultMode="Insert" CssClass="dv-table" OnItemInserted="DetailsViewThreat_ItemInserted">
             <Fields>
                 <asp:BoundField DataField="Threat_ID" HeaderText="קוד התרעה" InsertVisible="False" ReadOnly="True" />
                 <asp:BoundField DataField="Type" HeaderText="סוג התרעה (Type)" />
