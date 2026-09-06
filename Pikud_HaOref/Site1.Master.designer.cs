@@ -14,6 +14,22 @@ namespace Pikud_HaOref
     public partial class Site1
     {
 
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navDefault;
+
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navAlerts;
+
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navEvent;
+
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navTeam;
+
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navResources;
+
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor navResponse;
+
+        protected global::System.Web.UI.WebControls.LinkButton btnResetDb;
+
+        protected global::System.Web.UI.WebControls.Label lblResetMessage;
+
         /// <summary>
         /// head control.
         /// </summary>

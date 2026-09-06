@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 
 namespace Pikud_HaOref
@@ -7,13 +7,7 @@ namespace Pikud_HaOref
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Disable Unobtrusive Validation Mode for structural layout operation
             ValidationSettings.UnobtrusiveValidationMode = UnobtrusiveValidationMode.None;
-
-            if (!IsPostBack)
-            {
-
-            }
         }
     }
 }

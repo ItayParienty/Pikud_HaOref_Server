@@ -1,4 +1,4 @@
-﻿<%@ Page Title="לוח התרעות - פיקוד העורף" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Alerts.aspx.cs" Inherits="Pikud_HaOref.Alerts" %>
+<%@ Page Title="לוח התרעות - פיקוד העורף" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Alerts.aspx.cs" Inherits="Pikud_HaOref.Alerts" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -28,6 +28,19 @@
         .btn-add:hover {
             background: var(--orange-hot);
         }
+        .btn-ghost {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: normal;
+            cursor: pointer;
+            margin-right: 10px;
+            text-decoration: underline;
+        }
+        .btn-ghost:hover {
+            color: var(--orange);
+        }
         .gv-style {
             width: 100%;
             border-collapse: collapse;
@@ -47,29 +60,44 @@
         .gv-style tr:hover {
             background: var(--off-white);
         }
+        .sync-toast {
+            display: block;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-right: 4px solid var(--orange);
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--navy);
+        }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="page-header">
-        <div class="page-title">לוח התרעות פעיל (Threat)</div>
-        <a href="AddAlert.aspx" class="btn-add">➕ הוספת התרעה חדשה</a>
+        <div class="page-title">
+            לוח התרעות פעיל
+            <asp:LinkButton ID="btnSyncLive" runat="server" Text="מה ההתרעה האחרונה?" CssClass="btn-ghost" OnClick="btnSyncLive_Click" />
+        </div>
+        <a href="AddAlert.aspx" class="btn-add">+ הוספת התרעה חדשה</a>
     </div>
 
-    <asp:AccessDataSource ID="AccessDataSourceAlerts" runat="server" DataFile="~/App_Data/Pikud_HaOref_DB.accdb" 
-        SelectCommand="SELECT [Threat_ID], [Type], [Date], [Time], [City], [Region], [Severity], [Status] FROM [Threat] ORDER BY [Threat_ID] DESC">
-    </asp:AccessDataSource>
+    <asp:Panel ID="pnlSyncMessage" runat="server" CssClass="sync-toast" Visible="false">
+        <asp:Label ID="lblSyncMessage" runat="server" />
+    </asp:Panel>
 
-    <asp:GridView ID="GridView1" runat="server" DataSourceID="AccessDataSourceAlerts" AutoGenerateColumns="False" DataKeyNames="Threat_ID" CssClass="gv-style">
+    <!-- GridView is filled in code from the server (WCF service), not from a database control -->
+    <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataKeyNames="ThreatId" CssClass="gv-style">
         <Columns>
-            <asp:BoundField DataField="Threat_ID" HeaderText="קוד התרעה" InsertVisible="False" ReadOnly="True" SortExpression="Threat_ID" />
-            <asp:BoundField DataField="Type" HeaderText="סוג אירוע" SortExpression="Type" />
-            <asp:BoundField DataField="Date" HeaderText="תאריך" DataFormatString="{0:dd/MM/yyyy}" SortExpression="Date" />
-            <asp:BoundField DataField="Time" HeaderText="שעה" DataFormatString="{0:HH:mm}" SortExpression="Time" />
-            <asp:BoundField DataField="City" HeaderText="עיר / יישוב" SortExpression="City" />
-            <asp:BoundField DataField="Region" HeaderText="אזור" SortExpression="Region" />
-            <asp:BoundField DataField="Severity" HeaderText="חומרה" SortExpression="Severity" />
-            <asp:BoundField DataField="Status" HeaderText="סטטוס" SortExpression="Status" />
+            <asp:BoundField DataField="ThreatId" HeaderText="קוד התרעה" />
+            <asp:BoundField DataField="Type" HeaderText="סוג אירוע" />
+            <asp:BoundField DataField="Date" HeaderText="תאריך" DataFormatString="{0:dd/MM/yyyy}" />
+            <asp:BoundField DataField="Time" HeaderText="שעה" DataFormatString="{0:HH:mm}" />
+            <asp:BoundField DataField="City" HeaderText="עיר / יישוב" />
+            <asp:BoundField DataField="Region" HeaderText="אזור" />
+            <asp:BoundField DataField="Severity" HeaderText="חומרה" />
+            <asp:BoundField DataField="Status" HeaderText="סטטוס" />
         </Columns>
     </asp:GridView>
 </asp:Content>

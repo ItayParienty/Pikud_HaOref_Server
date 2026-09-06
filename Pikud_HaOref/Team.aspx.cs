@@ -1,22 +1,29 @@
-﻿using System;
+using System;
 using System.Web.UI;
+using Pikud_HaOref.PikudHaOrefServiceReference;
 
 namespace Pikud_HaOref
 {
     public partial class Team : System.Web.UI.Page
     {
-        // Page_Load רץ בכל פעם שהדף נטען — גם בכניסה ראשונה וגם ב-PostBack (לאחר לחיצה)
         protected void Page_Load(object sender, EventArgs e)
         {
-            // מבטל מצב אימות מסוג Unobtrusive (JavaScript) ומשתמש בבדיקות ASP.NET רגילות
             ValidationSettings.UnobtrusiveValidationMode = UnobtrusiveValidationMode.None;
+
+            if (!IsPostBack)
+            {
+                LoadTeams();
+            }
         }
 
-        // מופעל אוטומטית לאחר שה-DetailsView שלח INSERT מוצלח למסד הנתונים
-        protected void DetailsViewTeam_ItemInserted(object sender, System.Web.UI.WebControls.DetailsViewInsertedEventArgs e)
+        // Asks the server for the list of teams and shows them in the GridView
+        private void LoadTeams()
         {
-            // מרענן את הטבלה (GridView) כדי שתראה את הצוות החדש שנוסף
-            GridViewTeam.DataBind();
+            using (PikudHaOrefServiceClient client = new PikudHaOrefServiceClient("BasicHttpsBinding_IPikudHaOrefService"))
+            {
+                GridViewTeam.DataSource = client.GetTeams();
+                GridViewTeam.DataBind();
+            }
         }
     }
 }

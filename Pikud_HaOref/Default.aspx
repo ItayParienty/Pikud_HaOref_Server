@@ -170,13 +170,12 @@
                 <div class="featured-info">
                     <div class="card-icon" style="border-color: var(--orange); background: rgba(232,93,4,0.05); font-size: 22px; width: 44px; height: 44px;">🚨</div>
                     <div>
-                        <div class="featured-text-title">ניהול התרעות ואיומים בזמן אמת (Threat)</div>
+                        <div class="featured-text-title">ניהול התרעות ואיומים בזמן אמת</div>
                         <div class="featured-text-desc">מוקד הבקרה המרכזי למעקב אחר איומים מדווחים במערכת, סינון נתוני סיכונים לפי חומרה, אזור וסטטוס הפצה.</div>
                     </div>
                 </div>
                 <div class="card-actions" style="width: auto; gap: 10px;">
                     <a href="Alerts.aspx" class="btn-card btn-main btn-featured">לוח התרעות פעיל</a>
-                    <a href="AddAlert.aspx" class="btn-card btn-sub" style="padding: 8px 16px;">➕ הוספת התרעה</a>
                 </div>
             </div>
 
@@ -189,7 +188,7 @@
                     <div class="card-desc">ריכוז אירועי החירום הפעילים בחמ"ל, זמני פעילות ומעקב טיפול.</div>
                 </div>
                 <div class="card-actions">
-                    <a href="Event.aspx" class="btn-card btn-main">ניהול אירועים (Event)</a>
+                    <a href="Event.aspx" class="btn-card btn-main">ניהול אירועים</a>
                 </div>
             </div>
 
@@ -202,7 +201,7 @@
                     <div class="card-desc">ניהול מחלקות תגובה, כוננות שטח, זמני הגעה (ETA) ומיקומי בסיסים.</div>
                 </div>
                 <div class="card-actions">
-                    <a href="Team.aspx" class="btn-card btn-main">מערך צוותים (Team)</a>
+                    <a href="Team.aspx" class="btn-card btn-main">מערך צוותים</a>
                 </div>
             </div>
 
@@ -215,7 +214,7 @@
                     <div class="card-desc">בקרה על מחסנים לוגיסטיים, שמישות ציוד וכמויות מלאי זמינות.</div>
                 </div>
                 <div class="card-actions">
-                    <a href="Resources.aspx" class="btn-card btn-main">מלאי משאבים (Resources)</a>
+                    <a href="Resources.aspx" class="btn-card btn-main">מלאי משאבים</a>
                 </div>
             </div>
 
@@ -228,7 +227,7 @@
                     <div class="card-desc">תיעוד דיווחי פעילות מבצעית, נ"צ גיאוגרפי וסנכרון מול האיומים.</div>
                 </div>
                 <div class="card-actions">
-                    <a href="Response.aspx" class="btn-card btn-main">דיווח כוחות (Response)</a>
+                    <a href="Response.aspx" class="btn-card btn-main">דיווח כוחות</a>
                 </div>
             </div>
 

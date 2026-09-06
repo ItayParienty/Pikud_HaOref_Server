@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="1df34cee-885e-4a6b-9399-71cf66cc9e44" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://localhost:44347/PikudHaOrefService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PikudHaOrefService.xsd" MetadataType="Schema" ID="24006eb0-baa9-45c2-8ab2-271e40b27903" SourceId="1" SourceUrl="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PikudHaOrefService.disco" MetadataType="Disco" ID="129e7c25-32b0-42aa-91b6-c39e232197e1" SourceId="1" SourceUrl="https://localhost:44347/PikudHaOrefService.svc?disco" />
+    <MetadataFile FileName="PikudHaOrefService.wsdl" MetadataType="Wsdl" ID="a670a907-8dbf-48d6-82a3-2973afb927c3" SourceId="1" SourceUrl="https://localhost:44347/PikudHaOrefService.svc?wsdl" />
+    <MetadataFile FileName="PikudHaOrefService1.xsd" MetadataType="Schema" ID="71d58b75-5023-4407-9772-f133859ade8c" SourceId="1" SourceUrl="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PikudHaOrefService2.xsd" MetadataType="Schema" ID="2aadb812-ccbc-41a5-9070-17cd8f7f0193" SourceId="1" SourceUrl="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

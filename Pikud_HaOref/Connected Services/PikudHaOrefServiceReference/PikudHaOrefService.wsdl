@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="PikudHaOrefService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="BasicHttpsBinding_IPikudHaOrefService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://localhost:44347/PikudHaOrefService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/PikudHaOref.Server" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IPikudHaOrefService_GetThreats_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetThreats" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetThreats_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetThreatsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddThreat_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddThreat" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddThreat_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddThreatResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetLatestKnownAlert_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLatestKnownAlert" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetLatestKnownAlert_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLatestKnownAlertResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_ResetDatabase_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDatabase" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_ResetDatabase_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetDatabaseResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetEvents_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEvents" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetEvents_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddEvent" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetTeams_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTeams" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetTeams_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTeamsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddTeam_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddTeam" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddTeam_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddTeamResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetResponses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetResponses" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetResponses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetResponsesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddResponse_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddResponse_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddResponseResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetResources" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_GetResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddResource_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddResource" />
+  </wsdl:message>
+  <wsdl:message name="IPikudHaOrefService_AddResource_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddResourceResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IPikudHaOrefService">
+    <wsdl:operation name="GetThreats">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetThreats" message="tns:IPikudHaOrefService_GetThreats_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetThreatsResponse" message="tns:IPikudHaOrefService_GetThreats_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddThreat">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddThreat" message="tns:IPikudHaOrefService_AddThreat_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddThreatResponse" message="tns:IPikudHaOrefService_AddThreat_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestKnownAlert">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetLatestKnownAlert" message="tns:IPikudHaOrefService_GetLatestKnownAlert_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetLatestKnownAlertResponse" message="tns:IPikudHaOrefService_GetLatestKnownAlert_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetDatabase">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/ResetDatabase" message="tns:IPikudHaOrefService_ResetDatabase_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/ResetDatabaseResponse" message="tns:IPikudHaOrefService_ResetDatabase_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetEvents" message="tns:IPikudHaOrefService_GetEvents_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetEventsResponse" message="tns:IPikudHaOrefService_GetEvents_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddEvent" message="tns:IPikudHaOrefService_AddEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddEventResponse" message="tns:IPikudHaOrefService_AddEvent_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTeams">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetTeams" message="tns:IPikudHaOrefService_GetTeams_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetTeamsResponse" message="tns:IPikudHaOrefService_GetTeams_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddTeam">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddTeam" message="tns:IPikudHaOrefService_AddTeam_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddTeamResponse" message="tns:IPikudHaOrefService_AddTeam_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetResponses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetResponses" message="tns:IPikudHaOrefService_GetResponses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetResponsesResponse" message="tns:IPikudHaOrefService_GetResponses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddResponse">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddResponse" message="tns:IPikudHaOrefService_AddResponse_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddResponseResponse" message="tns:IPikudHaOrefService_AddResponse_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetResources">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetResources" message="tns:IPikudHaOrefService_GetResources_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/GetResourcesResponse" message="tns:IPikudHaOrefService_GetResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddResource">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddResource" message="tns:IPikudHaOrefService_AddResource_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPikudHaOrefService/AddResourceResponse" message="tns:IPikudHaOrefService_AddResource_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IPikudHaOrefService" type="tns:IPikudHaOrefService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetThreats">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetThreats" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddThreat">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddThreat" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestKnownAlert">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetLatestKnownAlert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetDatabase">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/ResetDatabase" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTeams">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetTeams" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddTeam">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddTeam" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetResponses">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetResponses" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddResponse">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddResponse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetResources">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetResources" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddResource">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddResource" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BasicHttpsBinding_IPikudHaOrefService" type="tns:IPikudHaOrefService">
+    <wsp:PolicyReference URI="#BasicHttpsBinding_IPikudHaOrefService_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetThreats">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetThreats" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddThreat">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddThreat" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestKnownAlert">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetLatestKnownAlert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetDatabase">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/ResetDatabase" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTeams">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetTeams" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddTeam">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddTeam" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetResponses">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetResponses" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddResponse">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddResponse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetResources">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/GetResources" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddResource">
+      <soap:operation soapAction="http://tempuri.org/IPikudHaOrefService/AddResource" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PikudHaOrefService">
+    <wsdl:port name="BasicHttpBinding_IPikudHaOrefService" binding="tns:BasicHttpBinding_IPikudHaOrefService">
+      <soap:address location="http://localhost:27157/PikudHaOrefService.svc" />
+    </wsdl:port>
+    <wsdl:port name="BasicHttpsBinding_IPikudHaOrefService" binding="tns:BasicHttpsBinding_IPikudHaOrefService">
+      <soap:address location="https://localhost:44347/PikudHaOrefService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

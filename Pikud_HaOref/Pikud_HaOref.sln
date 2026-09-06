@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36623.8 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pikud_HaOref", "Pikud_HaOref.csproj", "{DFC26282-A45F-4D15-9038-4CC7A5A851C2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pikud_HaOref.Server", "..\Pikud_HaOref.Server\Pikud_HaOref.Server.csproj", "{7A2C9E51-4F8B-4A3D-9E1C-2B5D8F6A0C11}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{DFC26282-A45F-4D15-9038-4CC7A5A851C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DFC26282-A45F-4D15-9038-4CC7A5A851C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DFC26282-A45F-4D15-9038-4CC7A5A851C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A2C9E51-4F8B-4A3D-9E1C-2B5D8F6A0C11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A2C9E51-4F8B-4A3D-9E1C-2B5D8F6A0C11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A2C9E51-4F8B-4A3D-9E1C-2B5D8F6A0C11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A2C9E51-4F8B-4A3D-9E1C-2B5D8F6A0C11}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
